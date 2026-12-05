@@ -1,6 +1,7 @@
 name: genarate asdii artwork
 
- on: push 
+ on:
+ push: 
   
  jobs: 
 
