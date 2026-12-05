@@ -1,6 +1,6 @@
 name: First workflow
 on:
-  push: 
+  pull: 
    branches: 
        - main
 jobs:
