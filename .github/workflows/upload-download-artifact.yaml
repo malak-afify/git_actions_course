@@ -4,24 +4,24 @@ on: push
 jobs:
     build:
       
-    concurrency:
+     concurrency:
      group: deploy:${{ gethub.ref }}
      cancel-in-progress: true
 
-        runs-on: ubuntu-latest
-        steps:
-         - name: checkout 
-           uses: actions/checkout@v7
-         - name: install cowsay package
-           run: |
-              chmod +x script.sh
-              ./script.sh
+      runs-on: ubuntu-latest
+      steps:
+            - name: checkout 
+              uses: actions/checkout@v7
+            - name: install cowsay package
+              run: |
+               chmod +x script.sh
+               ./script.sh
 
-          - name: upload artifact
-            uses: actions/upload-artifact@v7
-            with:
-              name: my-artifact
-              path: dragon.txt   
+            - name: upload artifact
+              uses: actions/upload-artifact@v7
+              with:
+                name: my-artifact
+                path: dragon.txt   
 
     deploy:
         needs: build
@@ -29,9 +29,10 @@ jobs:
         steps:
             -  name: checkout 
                uses: actions/checkout@v7
-           -   name: download artifact
-               uses: actions/download-artifact@v8
-               with:
+
+            -   name: download artifact
+                uses: actions/download-artifact@v8
+                with:
                    name: my-artifact
             
             -   name: list
