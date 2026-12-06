@@ -4,14 +4,12 @@ on:
     branches:
        - main
 
-concurrency:
-    group: deploy:${{ gethub.ref }}
-    cancel-in-progress: true
+
 
 jobs:
 
 
-    
+
     test:
          runs-on: ubuntu-latest
       steps:
@@ -32,7 +30,13 @@ jobs:
               chmod +x script.sh
               ./script.sh
     deploy:
-         runs-on: ubuntu-latest
+       concurrency:
+    group: deploy:${{ gethub.ref }}
+    cancel-in-progress: true
+       
+       
+       
+        runs-on: ubuntu-latest
       steps:
          - name: checkout 
            uses: actions/checkout@v7
