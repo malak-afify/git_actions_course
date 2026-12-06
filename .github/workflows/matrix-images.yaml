@@ -1,0 +1,20 @@
+on:
+  push:
+    branches:
+      -  main
+jobs:
+  images-setup:
+  strategy:
+    matrix:
+         os: [ubuntu-latest, ubuntu-20.4, window-latest]
+         images: [hello-world, alpine]
+    
+    runs-on: ${{ matrix.os }}
+    steps:
+         -  name: echo docker details
+            run: docker info
+
+         -  name: run images
+            run: docker run ${{ matrix.images }}
+            
+        
