@@ -8,11 +8,10 @@ jobs:
         matrix:
              os: [ubuntu-latest, macos-latest]
              verstions: [16,18,20]
-              
+
     runs-on: ${{matrix.os}}        
     steps:
             - name: install node
-    
               uses: actions/setup-node@v7
                with:
                  node-version: ${{matrix.verstions}}
