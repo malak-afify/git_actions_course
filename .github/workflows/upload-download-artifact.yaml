@@ -1,9 +1,6 @@
 name: upload-download-artifact
 
-on:
-  push:
-    branhes:
-        main
+on: push
 jobs:
     build:
       
