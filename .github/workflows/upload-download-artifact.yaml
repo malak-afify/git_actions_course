@@ -9,7 +9,7 @@ jobs:
      cancel-in-progress: true
 
         runs-on: ubuntu-latest
-      steps:
+        steps:
          - name: checkout 
            uses: actions/checkout@v7
          - name: install cowsay package
