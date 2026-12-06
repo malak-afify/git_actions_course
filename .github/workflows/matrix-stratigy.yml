@@ -1,7 +1,7 @@
 on:
  push:
     branches:
-        -main
+       -   main
 jobs:
     setup-node:
     strategy:
