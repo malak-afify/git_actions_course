@@ -1,6 +1,8 @@
 name: upload-download-artifact
 
-on: push
+on:
+     push
+
 jobs:
     build:
       
